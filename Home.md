@@ -5,7 +5,7 @@ BOSH system metrics server and [forwarder](https://github.com/cloudfoundry/bosh-
 
 **Plugin:** Lives on the BOSH director. Reads data from the HM JSON plugin (via stdin) and sends the data (via tcp) to the metrics server
 
-**Server:** Lives on the BOSH director. Sends data (via GRPC) to the forwarder
+**Server:** Lives on the BOSH director. Sends data (via GRPC) to the forwarder in a round robin manner to support multiple forwarder instances.
 
 **Forwarder:** Lives on the Loggregator Traffic Controller. Authenticates with the BOSH Director/metrics server. Receives metrics, transforms the metric into the [dropsonde format](https://github.com/cloudfoundry/dropsonde-protocol/blob/master/events/README.md), then sends the metric to the appropriate Loggregator agent to be sent to the firehose. 
 
